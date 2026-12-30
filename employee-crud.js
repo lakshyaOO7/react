@@ -4,22 +4,19 @@ const app = express();
 app.use(express.json());
 
 let employees = [
-    { id: 1, name: "Rahul", salary: 25000 },
-    { id: 2, name: "Amit", salary: 30000 }
+    { id: 1, name: "Lakshya", salary: 25000 },
+    { id: 2, name: "Ansh", salary: 30000 }
 ];
 
-// GET - Display employees
 app.get('/employees', (req, res) => {
     res.json(employees);
 });
 
-// POST - Add employee
 app.post('/employees', (req, res) => {
     employees.push(req.body);
     res.send("Employee added");
 });
 
-// PUT - Update employee
 app.put('/employees/:id', (req, res) => {
     let emp = employees.find(e => e.id == req.params.id);
     if (emp) {
@@ -28,7 +25,6 @@ app.put('/employees/:id', (req, res) => {
     } else res.send("Employee not found");
 });
 
-// DELETE - Remove employee
 app.delete('/employees/:id', (req, res) => {
     employees = employees.filter(e => e.id != req.params.id);
     res.send("Employee deleted");
